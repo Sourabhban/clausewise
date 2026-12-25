@@ -1,0 +1,77 @@
+/* policy text uses the serif font, everything else is sans */
+:root {
+  --ink: #14263a;
+  --muted: #55677a;
+  --paper: #ffffff;
+  --desk: #e9eef2;
+  --line: #c9d3dc;
+  --accent: #173b57;
+  --marker: #ffe066;
+  --error: #a3261b;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--desk);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+body, h1, h2, h3, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid #2f7fc1; outline-offset: 2px; }
+
+.page { max-width: 760px; margin: 0 auto; padding: 40px 20px 64px; }
+.brand { font-weight: 600; margin-bottom: 20px; }
+h1 { font-size: clamp(1.75rem, 5vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; text-wrap: balance; }
+h2 { font-size: 1.125rem; line-height: 1.35; overflow-wrap: anywhere; }
+h3 { font-size: 0.9375rem; }
+.muted { color: var(--muted); font-size: 0.875rem; }
+.error { color: var(--error); }
+
+.policy {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px;
+  margin: 32px 0; padding: 16px 0; border-block: 1px solid var(--line);
+}
+.policy-name { font-weight: 600; overflow-wrap: anywhere; }
+.policy-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.wide { flex-basis: 100%; }
+
+.button {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border: 1px solid var(--accent);
+  border-radius: 6px; background: var(--accent); color: #fff; font-weight: 600; cursor: pointer;
+}
+.button:hover { background: #0e2a40; }
+.button.quiet { background: transparent; color: var(--accent); }
+.button.quiet:hover { background: #dbe4eb; }
+.button:disabled, .button.disabled { opacity: 0.55; cursor: default; }
+/* hide the file input but keep it usable with the keyboard */
+.button input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.button:focus-within { outline: 3px solid #2f7fc1; outline-offset: 2px; }
+
+form label { display: block; font-weight: 600; margin-bottom: 6px; }
+.ask-row { display: flex; gap: 8px; }
+.ask-row input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 14px; border: 1px solid #8495a5; border-radius: 6px; background: var(--paper);
+}
+.ask-row .button { min-height: 48px; }
+
+.examples { margin-top: 16px; }
+.examples button {
+  width: 100%; min-height: 44px; padding: 8px 0; border: 0; border-bottom: 1px solid var(--line);
+  background: none; text-align: left; color: var(--accent); cursor: pointer;
+}
+.examples button:hover { text-decoration: underline; }
+
+article { margin-top: 36px; }
+.answer { margin-top: 8px; font-size: 1.0625rem; }
+.notice { margin-top: 8px; color: var(--muted); }
+summary { margin-top: 8px; min-height: 32px; cursor: pointer; color: var(--accent); }
+
+.clauses { display: grid; gap: 10px; margin-top: 14px; }
+.clause { padding: 16px 18px; background: var(--paper); border-radius: 4px; }
+.clause-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 6px; }
+.clause-head a { flex-shrink: 0; font-size: 0.875rem; color: var(--accent); }
+.clause p { font-family: "IBM Plex Serif", Georgia, serif; font-size: 0.9375rem; overflow-wrap: anywhere; }
+mark { background: var(--marker); color: inherit; padding: 1px 0; }
+
+footer { margin-top: 56px; }
